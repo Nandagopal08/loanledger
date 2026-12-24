@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "LoanLedger",
+    "slug": "loanledger",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "loanledger",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.loanledger.app"
+    },
+    "android": {
+      "package": "com.loanledger.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1F4B",
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "LoanLedger Admin",
+      "shortName": "LoanLedger",
+      "themeColor": "#0B1F4B",
+      "backgroundColor": "#F4F6FB"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-sharing",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "backgroundColor": "#0B1F4B",
+          "imageWidth": 220
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1D4ED8"
+        }
+      ],
+      "expo-build-properties"
+    ]
+  }
+}
