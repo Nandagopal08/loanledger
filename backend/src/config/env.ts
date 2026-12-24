@@ -58,5 +58,7 @@ export const env = {
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS ?? (isTest ? 4 : 12)),
   trustProxy: bool(process.env.TRUST_PROXY, false),
   apkPath: process.env.APK_PATH || path.join(backendRoot(), '..', 'dist', 'LoanLedger.apk'),
+  /** Used when no APK file is on this server: /download links to (and /download/android redirects to) this URL, e.g. a GitHub Release asset. */
+  apkUrl: process.env.APK_URL || '',
   adminWebDir: process.env.ADMIN_WEB_DIR || path.join(backendRoot(), '..', 'dist', 'admin'),
 };

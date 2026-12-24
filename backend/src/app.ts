@@ -60,17 +60,22 @@ export function createApp() {
    */
   app.get(['/download', '/download/android'], (req, res) => {
     const file = env.apkPath;
-    if (!fs.existsSync(file)) {
+    const hasFile = fs.existsSync(file);
+    if (!hasFile && !env.apkUrl) {
       res.status(404).json({ error: { code: 'NOT_FOUND', message: 'No Android build has been published on this server yet.' } });
       return;
     }
     if (req.path === '/download') {
-      const size = (fs.statSync(file).size / 1024 / 1024).toFixed(1);
+      const size = hasFile ? ` · ${(fs.statSync(file).size / 1024 / 1024).toFixed(1)} MB` : '';
       res.type('html').send(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>LoanLedger for Android</title>
 <style>body{font-family:system-ui,sans-serif;background:#0B1F4B;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
 .c{background:#fff;color:#0F172A;border-radius:16px;padding:28px;max-width:360px;text-align:center}a.b{display:block;background:#1D4ED8;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:700;margin:18px 0}
-small{color:#64748B}</style></head><body><div class="c"><h2>LoanLedger</h2><p>Android app · ${size} MB</p>
+small{color:#64748B}</style></head><body><div class="c"><h2>LoanLedger</h2><p>Android app${size}</p>
 <a class="b" href="/download/android">Download APK</a><small>After downloading, open the file and allow "Install unknown apps" for your browser if Android asks.</small></div></body></html>`);
+      return;
+    }
+    if (!hasFile) {
+      res.redirect(302, env.apkUrl);
       return;
     }
     res.setHeader('Content-Type', 'application/vnd.android.package-archive');

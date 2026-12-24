@@ -1,0 +1,16 @@
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/.data
+**/dist
+**/.expo
+mobile/android
+mobile/ios
+**/*.apk
+**/*.aab
+**/*.keystore
+**/*.jks
+**/* 2
+**/* 2.*
+.git
