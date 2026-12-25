@@ -1,6 +1,6 @@
 # LoanLedger production image: API + web admin panel (/admin) + APK download page.
-# Used by Railway (railway.json) for both GitHub deploys and `railway up`.
-# Secrets are NOT baked in: set DATABASE_URL, JWT_SECRET, ... as service variables.
+# Works on any Docker host. Build from the repository root:  docker build -t loanledger .
+# Secrets are NOT baked in: pass DATABASE_URL, JWT_SECRET, ... as environment variables.
 
 # 1) Web admin panel: the Expo app exported for the browser.
 FROM node:22-bookworm-slim AS web
@@ -32,5 +32,5 @@ COPY --from=api /app/backend/dist ./dist
 COPY backend/migrations ./migrations
 COPY --from=web /out/admin /app/web/admin
 USER node
-# Railway provides PORT; the server listens on 0.0.0.0:$PORT.
+# The server listens on 0.0.0.0:$PORT (default 4000).
 CMD ["node", "dist/src/server.js"]
