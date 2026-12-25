@@ -18,6 +18,9 @@ export class ApiError extends Error {
 }
 
 let token: string | null = null;
+
+/** Sent on every request so ngrok-hosted servers never return their browser warning page instead of JSON. */
+const BASE_HEADERS = { 'ngrok-skip-browser-warning': '1' };
 let onUnauthorized: (() => void) | null = null;
 
 export function setToken(t: string | null) {
@@ -43,6 +46,7 @@ async function request<T>(method: string, path: string, body?: unknown, query?: 
     res = await fetch(`${API_URL}${path}${qs(query)}`, {
       method,
       headers: {
+        ...BASE_HEADERS,
         Accept: 'application/json',
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -83,7 +87,7 @@ export const api = {
 export async function fetchFileBytes(path: string, query?: Query): Promise<Uint8Array> {
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}${qs(query)}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    res = await fetch(`${API_URL}${path}${qs(query)}`, { headers: { ...BASE_HEADERS, ...(token ? { Authorization: `Bearer ${token}` } : {}) } });
   } catch {
     throw new ApiError(0, 'NETWORK', 'Download failed: cannot reach the server.');
   }

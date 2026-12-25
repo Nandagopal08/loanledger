@@ -141,6 +141,29 @@ Known limitations and items for a next iteration:
 - Remote push needs an EAS project ID (`EAS_PROJECT_ID`) and a development or production build.
 - Settlement quotes accrue interest pro-rata on the current period's scheduled interest (see EMI_ENGINE.md). Lenders with a different foreclosure policy should adjust `settlementQuote`.
 
+## Run it publicly from your Mac (ngrok)
+
+Your Mac can act as the public server through an [ngrok](https://ngrok.com) tunnel,
+so the app works on any network without paid hosting:
+
+```bash
+brew install ngrok
+ngrok config add-authtoken <your-token>     # once, from dashboard.ngrok.com
+cd backend && npm run public                # production server + tunnel; Ctrl+C stops both
+```
+
+- Public address: `https://freely-laboring-plausible.ngrok-free.dev` (your ngrok account's
+  free fixed domain; change it with `NGROK_DOMAIN=... npm run public`).
+- App download page: `/download`. Web admin panel: `/admin`.
+- The public APK is built with that address baked in (HTTPS only):
+  `EXPO_PUBLIC_API_URL=https://freely-laboring-plausible.ngrok-free.dev/api/v1`.
+- Everyone's app works **only while `npm run public` is running and the Mac is awake
+  and online**. The script keeps the Mac from idle-sleeping while it runs.
+- Browsers see ngrok's one-time "You are about to visit" notice on the first visit;
+  tap **Visit Site**. The app's own API calls skip it.
+- Set `TRUST_PROXY=true` (the script does) so sign-in rate limits apply per visitor.
+- Change the default admin password before sharing the link.
+
 ## Download the Android APK
 
 The built APK is at `dist/LoanLedger.apk`. While the backend is running, it is also served at `http://<server>:4000/download`. See [docs/ANDROID_BUILD.md](docs/ANDROID_BUILD.md#downloadable-apk).
